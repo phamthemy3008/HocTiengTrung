@@ -382,9 +382,9 @@ export const UserGuideModal: React.FC<UserGuideModalProps> = ({ isOpen, onClose 
 
               <div className="space-y-2.5">
                 <div className="p-3 bg-white border border-stone-200 rounded-xl">
-                  <strong className="text-stone-900 text-xs block mb-1">🏷️ Lọc học theo Tag / Bài học (HSK 1: Bài 1 - Bài 15)</strong>
+                  <strong className="text-stone-900 text-xs block mb-1">🏷️ Lọc học theo Tag / Bài học (HSK 1, HSK 2 & HSK 3)</strong>
                   <p className="text-[11px] text-stone-500">
-                    Bạn có thể chọn 1 hoặc nhiều thẻ bài học (ví dụ: chỉ học "Bài 1" và "Bài 2") để tập trung ôn tập bài vừa học trên lớp.
+                    Bạn có thể chọn 1 hoặc nhiều thẻ bài học (ví dụ: chỉ học "Bài 1" và "Bài 2" trong bộ HSK 1, HSK 2 hoặc HSK 3) để tập trung ôn tập bài vừa học trên lớp.
                   </p>
                 </div>
 
