@@ -14,10 +14,18 @@ try {
     const raw = fs.readFileSync(DATA_FILE, 'utf-8');
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed.decks) && parsed.decks.length > 0) {
-      systemDecks = parsed.decks;
+      // Merge initial decks with persisted decks
+      const deckMap = new Map<string, any>();
+      INITIAL_DECKS.forEach((d) => deckMap.set(d.id, d));
+      parsed.decks.forEach((d: any) => deckMap.set(d.id, d));
+      systemDecks = Array.from(deckMap.values());
     }
     if (Array.isArray(parsed.cards) && parsed.cards.length > 0) {
-      systemCards = parsed.cards;
+      // Merge initial cards with persisted cards
+      const cardMap = new Map<string, any>();
+      INITIAL_CARDS.forEach((c) => cardMap.set(c.id, c));
+      parsed.cards.forEach((c: any) => cardMap.set(c.id, c));
+      systemCards = Array.from(cardMap.values());
     }
   }
 } catch (e) {

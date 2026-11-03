@@ -1,4 +1,5 @@
 import { Card, Deck } from '../types';
+import { HSK2_DECK, HSK2_CARDS } from './hsk2Deck';
 
 export const INITIAL_DECKS: Deck[] = [
   {
@@ -12,10 +13,11 @@ export const INITIAL_DECKS: Deck[] = [
     "isSystem": true,
     "createdAt": "2026-10-04T09:44:17.977Z",
     "updatedAt": "2026-10-04T09:44:17.977Z"
-  }
+  },
+  HSK2_DECK
 ];
 
-export const INITIAL_CARDS: Card[] = [
+const HSK1_CARDS: Card[] = [
   {
     "id": "card-hsk1-1",
     "deckId": "deck-hsk1-core",
@@ -6368,3 +6370,5 @@ export const INITIAL_CARDS: Card[] = [
     "updatedAt": "2026-10-04T09:44:17.977Z"
   }
 ];
+
+export const INITIAL_CARDS: Card[] = [...HSK1_CARDS, ...HSK2_CARDS];

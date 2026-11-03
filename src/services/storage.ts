@@ -59,12 +59,23 @@ class StorageService {
       if (filtered.length !== parsed.length) {
         this.saveDecks(filtered);
       }
-      // If no system deck left, restore INITIAL_DECKS
-      const hasSystemDeck = filtered.some((d) => d.isSystem || d.id === 'deck-hsk1-core');
-      if (!hasSystemDeck) {
-        const merged = [...INITIAL_DECKS, ...filtered];
-        this.saveDecks(merged);
-        return merged;
+      // Ensure all system decks defined in INITIAL_DECKS exist in storage
+      let needsDeckSave = false;
+      const updatedDecks = [...filtered];
+      for (const initDeck of INITIAL_DECKS) {
+        const existingIndex = updatedDecks.findIndex((d) => d.id === initDeck.id);
+        if (existingIndex === -1) {
+          updatedDecks.push(initDeck);
+          needsDeckSave = true;
+        } else if (updatedDecks[existingIndex].isSystem && updatedDecks[existingIndex].cardCount !== initDeck.cardCount) {
+          updatedDecks[existingIndex] = { ...updatedDecks[existingIndex], cardCount: initDeck.cardCount, description: initDeck.description };
+          needsDeckSave = true;
+        }
+      }
+
+      if (needsDeckSave || updatedDecks.length !== parsed.length) {
+        this.saveDecks(updatedDecks);
+        return updatedDecks;
       }
       return filtered;
     } catch {
@@ -143,6 +154,14 @@ class StorageService {
         filtered = [...INITIAL_CARDS, ...userCustomCards];
         this.saveCards(filtered);
         return filtered;
+      }
+
+      // Ensure all initial system cards (e.g. HSK 2 cards) are present in storage
+      const existingCardIds = new Set(filtered.map((c) => c.id));
+      const missingInitialCards = INITIAL_CARDS.filter((c) => !existingCardIds.has(c.id));
+      if (missingInitialCards.length > 0) {
+        filtered = [...filtered, ...missingInitialCards];
+        this.saveCards(filtered);
       }
 
       // Merge fragmented tags into clean canonical tags: "Bài X" and "HSK 1"
