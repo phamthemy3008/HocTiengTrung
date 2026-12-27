@@ -43,3 +43,54 @@
 .animate-shake {
   animation: shake 0.4s ease-in-out;
 }
+
+#vocab-pdf-print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm 14mm 10mm;
+  }
+
+  body.printing-vocab-pdf > *:not(#vocab-pdf-print-root) {
+    display: none !important;
+  }
+
+  body.printing-vocab-pdf {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #vocab-pdf-print-root {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .pdf-color-exact {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .pdf-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .pdf-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pdf-keep-with-next {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .pdf-thead-repeat {
+    display: table-header-group;
+  }
+}
+

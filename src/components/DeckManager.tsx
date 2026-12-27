@@ -6,6 +6,7 @@ import {
   FileText,
   Search,
   Download,
+  FileDown,
   BookOpen,
   Volume2,
   Check,
@@ -20,6 +21,7 @@ import { Card, Deck } from '../types';
 import { speechService } from '../services/speech';
 import { parseAnkiOrText } from '../services/ankiImporter';
 import { formatInterval } from '../services/srs';
+import { ExportPdfModal } from './ExportPdfModal';
 
 interface DeckManagerProps {
   decks: Deck[];
@@ -77,6 +79,7 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
 
   // State for Anki Import modal
   const [isAnkiModalOpen, setIsAnkiModalOpen] = useState<boolean>(false);
+  const [isExportPdfModalOpen, setIsExportPdfModalOpen] = useState<boolean>(false);
   const [ankiContent, setAnkiContent] = useState<string>('');
   const [ankiTargetDeckId, setAnkiTargetDeckId] = useState<string>(
     currentDeckId !== 'all' ? currentDeckId : decks[0]?.id || ''
@@ -753,15 +756,27 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
             </button>
           )}
 
-          {/* Export button */}
-          <button
-            type="button"
-            onClick={handleExportDeck}
-            className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-stone-700 bg-white hover:bg-stone-50 border border-stone-200 rounded-lg shadow-2xs"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Xuất JSON</span>
-          </button>
+          {/* Export buttons */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setIsExportPdfModalOpen(true)}
+              className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg shadow-2xs transition-colors"
+              title="Xuất toàn bộ từ vựng (nhóm theo HSK và từng bài) ra 1 file PDF"
+            >
+              <FileDown className="w-3.5 h-3.5" />
+              <span>Xuất PDF</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportDeck}
+              className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-stone-700 bg-white hover:bg-stone-50 border border-stone-200 rounded-lg shadow-2xs transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Xuất JSON</span>
+            </button>
+          </div>
         </div>
 
         {/* Cards Table */}
@@ -1380,6 +1395,14 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
           </div>
         </div>
       )}
+
+      {/* Export All Vocabulary to PDF Modal */}
+      <ExportPdfModal
+        isOpen={isExportPdfModalOpen}
+        onClose={() => setIsExportPdfModalOpen(false)}
+        cards={cards}
+        decks={decks}
+      />
     </div>
   );
 };
