@@ -25,7 +25,7 @@ jobs:
 
       - name: Update Production Website & Reload Nginx
         run: |
-          sudo mkdir -p /var/www/HocTiengTrung/dist
-          sudo cp -r dist/* /var/www/HocTiengTrung/dist/
+          mkdir -p /var/www/HocTiengTrung/dist
+          cp -r dist/* /var/www/HocTiengTrung/dist/
           sudo systemctl reload nginx
           echo "🚀 Đã cập nhật thành công bản Release: ${{ github.event.release.tag_name || 'Manual' }}"
